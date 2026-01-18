@@ -1,0 +1,906 @@
+60th Medical Group, Travis AFB
+81st Medical Group
+88th Medical Group
+96th Medical Group
+Abbeville General Hospital
+Abilene Regional Medical Center
+Abrazo Arrowhead Campus
+Abrazo Central Campus
+Abrazo Scottsdale Campus
+Abrazo West Campus
+Acadian Medical Center
+Access Hospital Dayton
+AdventHealth Altamonte Springs
+AdventHealth Apopka
+AdventHealth Carrollwood
+AdventHealth Celebration
+AdventHealth Central Texas
+AdventHealth Connerton
+AdventHealth Daytona Beach
+AdventHealth DeLand
+AdventHealth Durand
+AdventHealth East Orlando
+AdventHealth Fish Memorial
+AdventHealth for Children
+AdventHealth for Women
+AdventHealth Gordon
+AdventHealth Heart of Florida
+AdventHealth Hendersonville
+AdventHealth Kissimmee
+AdventHealth Lake Wales
+AdventHealth LittletonAdventHealth Lenexa
+AdventHealth Murray
+AdventHealth New Smyrna Beach
+AdventHealth Ocala
+AdventHealth Orlando
+AdventHealth Palm Coast
+AdventHealth Parker
+AdventHealth Redmond
+AdventHealth Sebring
+AdventHealth Shawnee Mission
+AdventHealth Tampa
+AdventHealth Waterman
+AdventHealth Wesley Chapel
+AdventHealth Winter Garden
+AdventHealth Winter Park
+Advocate Aurora Health - Advocate BroMenn Medical Center
+Advocate Aurora Health - Advocate Christ Medical Center
+Advocate Aurora Health - Advocate Condell Medical Center
+Advocate Aurora Health - Advocate Good Samaritan Hospital
+Advocate Aurora Health - Advocate Good Shepherd Hospital
+Advocate Aurora Health - Advocate Illinois Masonic Medical Center
+Advocate Aurora Health - Advocate Lutheran General Hospital
+Advocate Aurora Health - Advocate Sherman Hospital
+Advocate Aurora Health - Advocate South Suburban Hospital
+Advocate Aurora Health - Advocate Trinity Hospital
+Advocate Aurora Health - Aurora BayCare Medical Center
+Advocate Aurora Health - Aurora Medical Center - Bay Area
+Advocate Aurora Health - Aurora Medical Center - Grafton
+Advocate Aurora Health - Aurora Medical Center - Kenosha
+Advocate Aurora Health - Aurora Medical Center - Manitowoc County
+Advocate Aurora Health - Aurora Medical Center - Oshkosh
+Advocate Aurora Health - Aurora Medical Center - Sheboygan County
+Advocate Aurora Health - Aurora Medical Center - Summit
+Advocate Aurora Health - Aurora Medical Center - Washington County
+Advocate Aurora Health - Aurora Medical Center in Two Rivers
+Advocate Aurora Health - Aurora Psychiatric Hospital
+Advocate Aurora Health - Aurora Sinai Medical Center
+Advocate Aurora Health - Aurora St. Luke's Medical Center
+Advocate Aurora Health - Aurora St. Luke's South Shore
+Advocate Aurora Health - Aurora West Allis Medical Center
+Advocate Aurora Health - Eureka Hospital
+Affinity Medical Center
+Agnesian HealthCare - St. Agnes Hospital
+Akron Children's Hospital
+Alamance Regional Medical Center
+Alaska Native Medical Center
+Alaska Regional Hospital
+Albany Medical Center
+Albemarle Hospital
+Albert Einstein Medical Center
+Alegent Creighton Health - Bergan Mercy Medical Center
+Alegent Creighton Health - Immanuel Medical Center
+Alegent Creighton Health - Lakeside Hospital
+Alegent Creighton Health - Mercy Hospital
+Alegent Creighton Health - Midlands Hospital
+Alexandria Hospital
+Alhambra Hospital Medical Center
+Alive Hospice
+All Children's Hospital
+Allegan General Hospital
+Allegiance Health
+Allen Hospital
+Alliance Community Hospital
+Allina Health - Abbott Northwestern Hospital
+Allina Health - Buffalo Hospital
+Allina Health - Cambridge Medical Center
+Allina Health - District One Hospital
+Allina Health - Mercy Hospital
+Allina Health - New Ulm Medical Center
+Allina Health - Owatonna Hospital
+Allina Health - Phillips Eye Institute
+Allina Health - Regina Hospital
+Allina Health - River Falls Area Hospital
+Allina Health - St. Francis Regional Medical Center
+Allina Health - United Hospital
+Alomere Health
+Alta Bates Summit Medical Center
+Alta View Hospital
+Altru Hospital
+Alvarado Hospital Medical Center
+Ames Surgical & Medical Center
+Anaheim Global Medical Center
+Anaheim Regional Medical Center
+Anderson Hospital
+Anderson Regional Medical Center
+Anna Jaques Hospital
+Anne Arundel Medical Center
+Anoka-Metro Regional Treatment Center
+Antelope Valley Hospital
+Appalachian Regional Healthcare - Beckley ARH Hospital
+Appalachian Regional Healthcare - Hazard ARH Regional Medical Center
+Appalachian Regional Healthcare - Highlands ARH Regional Medical Center
+Appalachian Regional Healthcare - McDowell ARH Hospital
+Appalachian Regional Healthcare - Middlesboro ARH Hospital
+Appalachian Regional Healthcare - Morgan County ARH Hospital
+Appalachian Regional Healthcare - Our Lady of the Way Hospital
+Appalachian Regional Healthcare - Tug Valley ARH Regional Medical Center
+Appalachian Regional Healthcare - Whitesburg ARH Hospital
+Archbold Medical Center
+Aria Health
+Arizona Spine and Joint Hospital
+Arkansas Children's Hospital
+Arkansas Heart Hospital
+Arkansas Methodist Medical Center
+Arkansas Valley Regional Medical Center
+Arrowhead Regional Medical Center
+Ascension - All Saints
+Ascension - Borgess Hospital
+Ascension - Borgess-Lee Hospital
+Ascension - Brighton Center for Recovery
+Ascension - Columbia St. Mary's Hospital Milwaukee
+Ascension - Columbia St. Mary's Hospital Ozaukee
+Ascension - Genesys Regional Medical Center
+Ascension - Good Samaritan Hospital (Vincennes)
+Ascension - Macomb-Oakland Hospital
+Ascension - Providence Hospital - Southfield
+Ascension - Providence Rochester Hospital
+Ascension - Sacred Heart Hospital (Pensacola)
+Ascension - Saint Joseph Hospital (Chicago)
+Ascension - Seton Medical Center (Austin)
+Ascension - St. Agnes Hospital (Baltimore)
+Ascension - St. Elizabeth Hospital (Appleton)
+Ascension - St. John Hospital & Medical Center
+Ascension - St. Joseph Hospital (Joliet)
+Ascension - St. Mary's Hospital (Madison)
+Ascension - St. Mary's Hospital (Saginaw)
+Ascension - St. Vincent Hospital (Indianapolis)
+Ascension - St. Vincent's Medical Center (Jacksonville)
+Ashland Health Center
+Aspen Valley Hospital
+Aspirus Langlade Hospital
+Aspirus Medford Hospital
+Aspirus Riverview Hospital
+Aspirus Wausau Hospital
+Astria Regional Medical Center
+Astria Toppenish Hospital
+Athens Regional Medical Center
+Atlanta Medical Center
+Atlanta Medical Center - South Campus
+Atlantic General Hospital
+AtlantiCare Regional Medical Center
+Atrium Health - Carolinas Medical Center
+Atrium Health - Carolinas Medical Center - Mercy
+Atrium Health - Carolinas Medical Center - NorthEast
+Atrium Health - Carolinas Medical Center - Pineville
+Atrium Health - Carolinas Medical Center - Union
+Atrium Health - Carolinas Medical Center - University
+Atrium Health - Cleveland Regional Medical Center
+Atrium Health - Kings Mountain Hospital
+Atrium Health - Levine Children's Hospital
+Atrium Health - Lincoln
+Atrium Health - Navicent The Medical Center
+Atrium Health Wake Forest Baptist - High Point Medical Center
+Atrium Health Wake Forest Baptist - Lexington Medical Center
+Atrium Health Wake Forest Baptist Medical Center
+Atrium Medical Center
+Auburn Community Hospital
+Augusta Health
+Augusta University Medical Center
+Aurora BayCare Medical Center
+Aurora Medical Center
+Aurora Sheboygan Memorial Medical Center
+Avera Flandreau Hospital
+Avera Gregory Hospital
+Avera Heart Hospital
+Avera Holy Family Hospital
+Avera Marshall Regional Medical Center
+Avera McKennan Hospital & University Health Center
+Avera Queen of Peace Hospital
+Avera Sacred Heart Hospital
+Avera St. Anthony's Hospital
+Avera St. Benedict Health Center
+Avera St. Luke's Hospital
+Avera Weskota Memorial Hospital
+Aventura Hospital and Medical Center
+Avita Health System - Galion Hospital
+Avita Health System - Ontario Hospital
+Bailey Medical Center
+BakersfieldMemorial Hospital
+Baldwin Area Medical Center
+Ball Memorial Hospital
+Baltimore Washington Medical Center
+Banner - University Medical Center Phoenix
+Banner - University Medical Center South
+Banner - University Medical Center Tucson
+Banner Baywood Medical Center
+Banner Boswell Medical Center
+Banner Casa Grande Medical Center
+Banner Churchill Community Hospital
+Banner Del E. Webb Medical Center
+Banner Desert Medical Center
+Banner Estrella Medical Center
+Banner Fort Collins Medical Center
+Banner Gateway Medical Center
+Banner Goldfield Medical Center
+Banner Heart Hospital
+Banner Ironwood Medical Center
+Banner Lassen Medical Center
+Banner Ocotillo Medical Center
+Banner Payson Medical Center
+Banner Thunderbird Medical Center
+Baptist Beaumont Hospital
+Baptist Health - Baptist Hospital (Pensacola)
+Baptist Health - Baptist Medical Center (Jacksonville)
+Baptist Health - Baptist Medical Center Beaches
+Baptist Health - Baptist Medical Center Clay
+Baptist Health - Baptist Medical Center Nassau
+Baptist Health - Baptist Medical Center South
+Baptist Health - Deaconess Hospital (Oklahoma City)
+Baptist Health - Wolfson Children's Hospital
+Baptist Health Corbin
+Baptist Health Floyd
+Baptist Health Hardin
+Baptist Health La Grange
+Baptist Health Lexington
+Baptist Health Louisville
+Baptist Health Madisonville
+Baptist Health Medical Center - Arkadelphia
+Baptist Health Medical Center - Conway
+Baptist Health Medical Center - Heber Springs
+Baptist Health Medical Center - Hot Spring County
+Baptist Health Medical Center - Little Rock
+Baptist Health Medical Center - North Little Rock
+Baptist Health Medical Center - Stuttgart
+Baptist Health Paducah
+Baptist Health Richmond
+Baptist Health System - Baptist Medical Center (San Antonio)
+Baptist Health System - Mission Trail Baptist Hospital
+Baptist Health System - North Central Baptist Hospital
+Baptist Health System - Northeast Baptist Hospital
+Baptist Health System - Resolute Health Hospital
+Baptist Health System - St. Luke's Baptist Hospital
+Baptist Hospital
+Baptist Hospital East
+Baptist Hospital Miami
+Baptist Hospital of Cocke County
+Baptist Hospital of Southeast Texas
+Baptist Medical Center
+Baptist Medical Center Attala
+Baptist Medical Center East
+Baptist Medical Center Leake
+Baptist Medical Center Nassau
+Baptist Medical Center South
+Baptist Medical Center Yazoo
+Baptist Memorial Hospital - Booneville
+Baptist Memorial Hospital - Collierville
+Baptist Memorial Hospital - DeSoto
+Baptist Memorial Hospital - Golden Triangle
+Baptist Memorial Hospital - Memphis
+Baptist Memorial Hospital - North Mississippi
+Baptist Memorial Hospital - Tipton
+Baptist Memorial Hospital - Union City
+Baptist Memorial Hospital - Union County
+Baptist Memorial Hospital for Women
+BarnesCare
+Barnes-Jewish Hospital
+Barnes-Jewish St. Peters Hospital
+Barnes-Jewish West County Hospital
+Barrow Neurological Institute
+Bartlett Regional Hospital
+Barton Health
+Bassett Medical Center
+Baton Rouge General Medical Center
+Baxter Regional Medical Center
+Bay Area Hospital
+Bay Medical Center Sacred Heart Health System
+Baylor All Saints Medical Center at Fort Worth
+Baylor Medical Center at Carrollton
+Baylor Medical Center at Frisco
+Baylor Medical Center at Garland
+Baylor Medical Center at Irving
+Baylor Medical Center at McKinney
+Baylor Medical Center at Trophy Club
+Baylor Medical Center at Uptown
+Baylor Medical Center at Waxahachie
+Baylor Regional Medical Center at Grapevine
+Baylor Regional Medical Center at Plano
+Baylor Scott & White - All Saints Medical Center
+Baylor Scott & White - Hillcrest Medical Center
+Baylor Scott & White - Lake Pointe Medical Center
+Baylor Scott & White - Medical Center at Centerville
+Baylor Scott & White - Medical Center at Round Rock
+Baylor Scott & White - Medical Center at Temple
+Baylor Scott & White - Medical Center at Waxahachie
+Baylor Scott & White Heart & Vascular Hospital
+Baylor Scott & White Medical Center - Carrollton
+Baylor Scott & White Medical Center - College Station
+Baylor Scott & White Medical Center - Frisco
+Baylor Scott & White Medical Center - Grapevine
+Baylor Scott & White Medical Center - Irving
+Baylor Scott & White Medical Center - Lakeway
+Baylor Scott & White Medical Center - Llano
+Baylor Scott & White Medical Center - Marble Falls
+Baylor Scott & White Medical Center - McKinney
+Baylor Scott & White Medical Center - Pflugerville
+Baylor Scott & White Medical Center - Plano
+Baylor Scott & White Medical Center - Sunnyvale
+Baylor Scott & White Medical Center - Taylor
+Baylor Scott & White Medical Center - Trophy Club
+Baylor Scott & White Medical Center - Waxahachie
+Baylor St. Luke's Medical Center
+Baylor University Medical Center
+Bayonne Medical Center
+Bayshore Medical Center
+Baystate Franklin Medical Center
+Baystate Mary Lane Hospital
+Baystate Medical Center
+Baystate Noble Hospital
+Baystate Wing Hospital
+Beatrice Community Hospital
+Beaumont Health - Beaumont Hospital, Dearborn
+Beaumont Health - Beaumont Hospital, Farmington Hills
+Beaumont Health - Beaumont Hospital, Grosse Pointe
+Beaumont Health - Beaumont Hospital, Royal Oak
+Beaumont Health - Beaumont Hospital, Taylor
+Beaumont Health - Beaumont Hospital, Trenton
+Beaumont Health - Beaumont Hospital, Troy
+Beaumont Health - Beaumont Hospital, Wayne
+Beaver Dam Community Hospital
+Bellevue Hospital
+Bellin Health - Bellin Hospital
+Bellin Health - Bellin Memorial Hospital
+Bellin Health - Oconto Hospital
+Belmont Behavioral Hospital
+Beloit Health System
+Ben Taub Hospital
+Benefis Health System
+Benson Hospital
+Berkshire Medical Center
+Beth Israel Deaconess Hospital - Milton
+Beth Israel Deaconess Hospital - Needham
+Beth Israel Deaconess Hospital - Plymouth
+Beth Israel Deaconess Medical Center
+BethesdaHospital
+Bethesda Memorial Hospital
+Bethesda North Hospital
+Beverly Hospital
+Big Bend Regional Medical Center
+Billings Clinic
+Bingham Memorial Hospital
+Black Hills Surgical Hospital
+Black River Medical Center
+Blanchard Valley Hospital
+Blessing Hospital
+Blount Memorial Hospital
+Blue Mountain Hospital
+Blue Ridge HealthCare - Blowing Rock Hospital
+Blue Ridge HealthCare - Blue Ridge Regional Hospital
+Blue Ridge HealthCare - Grace Hospital
+Blue Ridge HealthCare - Morganton
+Blue Ridge Regional Hospital
+Bluegrass Community Hospital
+Boone County Hospital
+Boone Hospital Center
+Borgess Medical Center
+Boston Children's Hospital
+Boston Medical Center
+Boulder Community Health
+Bourbon Community Hospital
+Bozeman Health Deaconess Hospital
+Bradford Regional Medical Center
+Brandon Regional Hospital
+Brandywine Hospital
+Brazosport Regional Health System
+Brigham and Women's Faulkner Hospital
+Brigham and Women's Hospital
+Bristol Hospital
+Broadlawns Medical Center
+BrookdaleHospital Medical Center
+Brookings Health System
+Brookwood Baptist Medical Center
+Broward Health - Coral Springs
+Broward Health - Imperial Point
+Broward Health - Medical Center
+Broward Health - North
+Bryan Medical Center
+Bryn Mawr Hospital
+Bucyrus Hospital
+Buffalo General Medical Center
+Buffalo Hospital
+Bunkie General Hospital
+Burke Rehabilitation Hospital
+Burnt River Valley Hospital
+Byrd Regional Hospital
+C.S. Mott Children's Hospital
+Cabell Huntington Hospital
+Cache Valley Hospital
+Caldwell Medical Center
+Caldwell UNC Health Care
+Calhoun Health Services
+Calvert Memorial Hospital
+Cambridge Health Alliance
+Cambridge Medical Center
+Camden Clark Medical Center
+Cameron Regional Medical Center
+Campbell County Health
+Cape Cod Hospital
+Cape Coral Hospital
+Cape Fear Valley - Bladen County Hospital
+Cape Fear Valley - Central Harnett Hospital
+Cape Fear Valley - Highsmith-Rainey Specialty Hospital
+Cape Fear Valley Medical Center
+Cape Regional Medical Center
+Capital Health Medical Center - Hopewell
+Capital Medical Center
+Capital Regional Medical Center
+Carilion Clinic - Carilion New River Valley Medical Center
+Carilion Clinic - Carilion Roanoke Memorial Hospital
+Carle Foundation Hospital
+CarolinaEast Medical Center
+Carolinas Hospital System
+Carolinas Hospital System - Florence
+Carolinas Hospital System - Marion
+Carondelet Holy Cross Hospital
+Carondelet St. Joseph's Hospital
+Carondelet St. Mary's Hospital
+Carrington Health Center
+Carson City Hospital
+Carson Tahoe Regional Medical Center
+Carthage Area Hospital
+Cascade Medical Center
+Cascade Valley Hospital
+Cass Regional Medical Center
+Castle Medical Center
+Catawba Valley Medical Center
+Catholic Health - Kenmore Mercy Hospital
+Catholic Health - Mercy Hospital of Buffalo
+Catholic Health - Mount St. Mary's Hospital and Health Center
+Catholic Health - Sisters of Charity Hospital
+Catholic Health Initiatives - CHI Health Good Samaritan
+Catholic Health Initiatives - CHI Health Immanuel
+Catholic Health Initiatives - CHI Health Lakeside
+Catholic Health Initiatives - CHI Health Mercy Corning
+Catholic Health Initiatives - CHI Health Mercy Council Bluffs
+Catholic Health Initiatives - CHI Health Midlands
+Catholic Health Initiatives - CHI Health Missouri Valley
+Catholic Health Initiatives - CHI Health Nebraska Heart
+Catholic Health Initiatives - CHI Health Plainview
+Catholic Health Initiatives - CHI Health Saint Elizabeth
+Catholic Health Initiatives - CHI Health Schuyler
+Catholic Health Initiatives - CHI Health St. Francis
+Catholic Health Initiatives - CHI Memorial Chattanooga
+Catholic Health Initiatives - CHI Memorial Hixson
+Catholic Health Initiatives - CHI St. Alexius Health Bismarck
+Catholic Health Initiatives - CHI St. Alexius Health Carrington
+Catholic Health Initiatives - CHI St. Alexius Health Devils Lake
+Catholic Health Initiatives - CHI St. Alexius Health Dickinson
+Catholic Health Initiatives - CHI St. Alexius Health Garrison
+Catholic Health Initiatives - CHI St. Alexius Health Minot
+Catholic Health Initiatives - CHI St. Alexius Health Spiritwood
+Catholic Health Initiatives - CHI St. Alexius Health Turtle Lake
+Catholic Health Initiatives - CHI St. Alexius Health Williston
+Catholic Health Initiatives - CHI St. Anthony Hospital
+Catholic Health Initiatives - CHI St. Gabriel's Health
+Catholic Health Initiatives - CHI St. Joseph Children's Health
+Catholic Health Initiatives - CHI St. Joseph Health Bellville Hospital
+Catholic Health Initiatives - CHI St. Joseph Health Brazos Valley
+Catholic Health Initiatives - CHI St. Joseph Health Bryan Hospital
+Catholic Health Initiatives - CHI St. Joseph Health College Station Hospital
+Catholic Health Initiatives - CHI St. Joseph Health Grimes Hospital
+Catholic Health Initiatives - CHI St. Joseph Health Madison Hospital
+Catholic Health Initiatives - CHI St. Luke's Health Baylor St. Luke's Medical Center
+Catholic Health Initiatives - CHI St. Luke's Health Memorial Lufkin
+Catholic Health Initiatives - CHI St. Luke's Health Memorial Livingston
+Catholic Health Initiatives - CHI St. Luke's Health Memorial San Augustine
+Catholic Health Initiatives - CHI St. Luke's Health Patients Medical Center
+Catholic Health Initiatives - CHI St. Luke's Health Springwoods Village Hospital
+Catholic Health Initiatives - CHI St. Luke's Health Sugar Land Hospital
+Catholic Health Initiatives - CHI St. Luke's Health The Vintage Hospital
+Catholic Health Initiatives - CHI St. Luke's Health The Woodlands Hospital
+Catholic Health Initiatives - CHI St. Vincent
+Catholic Health Initiatives - CHI St. Vincent Hot Springs
+Catholic Health Initiatives - CHI St. Vincent Infirmary
+Catholic Health Initiatives - CHI St. Vincent Medical Center - North
+Catholic Health Initiatives - CHI St. Vincent Morrilton
+Catholic Medical Center
+Catskill Regional Medical Center
+Cayuga Medical Center
+CedarBridge Hospital
+Cedar County Memorial Hospital
+Cedar Park Regional Medical Center
+Cedar-Sinai Medical Center
+Cedars-Sinai Medical Center
+Centennial Hills Hospital Medical Center
+Centra Health - Lynchburg General Hospital
+Centra Health - Virginia Baptist Hospital
+CentraCare Health - CentraCare Health Monticello
+CentraCare Health - Long Prairie Memorial Hospital
+CentraCare Health - Melrose Hospital
+CentraCare Health - Paynesville Hospital
+CentraCare Health - St. Cloud Hospital
+CentraCare Health - Willmar
+Central Carolina Hospital
+Central DuPage Hospital
+Central Florida Regional Hospital
+Central Maine Medical Center
+Central Montana Medical Center
+Central Peninsula Hospital
+Central Texas Medical Center
+Central Valley General Hospital
+Central Vermont Medical Center
+Central Washington Hospital
+CHA Cambridge Hospital
+CHA Everett Hospital
+CHA PACE
+Chambersburg Hospital
+Champlain Valley Physicians Hospital
+Chandler Regional Medical Center
+Charleston Area Medical Center
+Cheshire Medical Center
+Chester County Hospital
+Cheyenne Regional Medical Center
+CHI Franciscan Health - Harrison Medical Center
+CHI Franciscan Health - Highline Medical Center
+CHI Franciscan Health - St. Anthony Hospital
+CHI Franciscan Health - St. Clare Hospital
+CHI Franciscan Health - St. Elizabeth Hospital
+CHI Franciscan Health - St. Francis Hospital
+CHI Franciscan Health - St. Joseph Medical Center
+CHI Franciscan Health - St. Michael Medical Center
+Chi Health Mercy Council Bluffs
+Chi Health Saint Elizabeth
+Chicago Lakeshore Hospital
+Children's Healthcare of Atlanta
+Children's Health
+Children's Hospital & Medical Center (Omaha)
+Children's Hospital at Dartmouth
+Children's Hospital Boston
+Children's Hospital Colorado
+Children's Hospital Los Angeles
+Children's Hospital of Alabama
+Children's Hospital of Michigan
+Children's Hospital of Orange County
+Children's Hospital of Philadelphia
+Children's Hospital of Pittsburgh
+Children's Hospital of San Antonio
+Children's Hospital of Wisconsin
+Children's Medical Center Dallas
+Children's Mercy Hospital
+Children's National Medical Center
+Chino Valley Medical Center
+Chippenham Hospital
+Christiana Care Health System
+Christina Hospital
+Christus Good Shepherd Medical Center
+Christus Health - Christus Highland Medical Center
+Christus Health - Christus Hospital St. Elizabeth
+Christus Health - Christus Mother Frances Hospital
+Christus Health - Christus Santa Rosa Health System
+Christus Health - Christus Spohn Hospital Alice
+Christus Health - Christus Spohn Hospital Beeville
+Christus Health - Christus Spohn Hospital Corpus Christi - Memorial
+Christus Health - Christus Spohn Hospital Corpus Christi - Shoreline
+Christus Health - Christus Spohn Hospital Kleberg
+Christus Health - Christus St. Frances Cabrini Hospital
+Christus Health - Christus St. Michael Health System
+Christus Health - Christus St. Patrick Hospital
+Christus Health - Christus St. Vincent Regional Medical Center
+Christus Highland Medical Center
+Christus Jasper Memorial Hospital
+Christus Mother Frances Hospital - Jacksonville
+Christus Mother Frances Hospital - Sulphur Springs
+Christus Mother Frances Hospital - Tyler
+Christus Mother Frances Hospital - Winnsboro
+Christus Santa Rosa Hospital - Medical Center
+Christus Santa Rosa Hospital - New Braunfels
+Christus Southeast Texas - Baptist Hospital
+Christus Southeast Texas - Jasper Memorial Hospital
+Christus Southeast Texas - St. Elizabeth Hospital
+Christus Southeast Texas - St. Mary Hospital
+Christus St. Frances Cabrini Hospital
+Christus St. Michael Health System
+Christus St. Michael Hospital - Atlanta
+Christus St. Patrick Hospital
+Christus St. Vincent Regional Medical Center
+CHU Guadeloupe
+Citrus Memorial Health System
+Citizens Baptist Medical Center
+Citizens Medical Center
+City Hospital at White Rock
+City of Hope
+Clara Maass Medical Center
+Clarian West Medical Center
+Clarion Hospital
+Clark Memorial Hospital
+Clarke County Hospital
+Clarkson Hospital
+Clay County Hospital
+Clay County Medical Center
+Clear Lake Regional Medical Center
+Clearwater Valley Hospital
+Cleveland Clinic
+Cleveland Clinic - Akron General
+Cleveland Clinic - Avon Hospital
+Cleveland Clinic - Euclid Hospital
+Cleveland Clinic - Fairview Hospital
+Cleveland Clinic - Hillcrest Hospital
+Cleveland Clinic - Lutheran Hospital
+Cleveland Clinic - Marymount Hospital
+Cleveland Clinic - Medina Hospital
+Cleveland Clinic - South Pointe Hospital
+Cleveland Clinic - Union Hospital
+Cleveland Clinic Children's Hospital
+Cleveland Clinic Florida
+Cleveland Clinic Indian River Hospital
+Cleveland Clinic Martin Health
+Clinch Memorial Hospital
+Clinton Memorial Hospital
+Cloud County Health Center
+CMC - NorthEast
+Coastal Carolina Hospital
+Coastal Medical Center
+Cody Regional Health
+Coffey County Hospital
+Coffeyville Regional Medical Center
+Coliseum Medical Centers
+Coliseum Northside Hospital
+College Hospital Costa Mesa
+Colonial Behavioral Health
+Colorado Plains Medical Center
+Colquitt Regional Medical Center
+Columbia Basin Hospital
+Columbia Memorial Hospital
+Columbia St. Mary's Hospital
+Columbus Community Hospital
+Columbus Regional Hospital
+Columbus Specialty Hospital
+Comanche County Memorial Hospital
+Community Health Center of Branch County
+Community Health Network - Community Hospital Anderson
+Community Health Network - Community Hospital East
+Community Health Network - Community Hospital North
+Community Health Network - Community Hospital South
+Community Health Network - Community Howard Regional Health
+Community Healthcare System - Community Hospital
+Community Healthcare System - St. Catherine Hospital
+Community Healthcare System - St. Mary Medical Center
+Community Hospital
+Community Hospital - Grand Junction
+Community Hospital - McCook
+Community Hospital - Munster
+Community Hospital Long Beach
+Community Hospital North
+Community Hospital of Anaconda
+Community Hospital of Anderson
+Community Hospital of Bremen
+Community Hospital of Huntington Park
+Community Hospital of Los Gatos
+Community Hospital of San Bernardino
+Community Hospital of the Monterey Peninsula
+Community Hospital South
+Community Howard Regional Health
+Community Medical Center
+Community Medical Center - Missoula
+Community Medical Center Toms River
+Community Memorial Health Center
+Community Memorial Hospital
+Community Memorial Hospital - Hamilton
+Community Memorial Hospital San Buenaventura
+Community Regional Medical Center
+Compass Memorial Healthcare
+Compton Medical Center
+Concord Hospital
+Coney Island Hospital
+Connecticut Children's Medical Center
+Connolly Memorial Medical Center
+Conway Medical Center
+Cook Children's Medical Center
+Cook County Health - John H. Stroger Jr. Hospital
+Cookeville Regional Medical Center
+Cooper University Hospital
+Cooperstown Medical Center
+Coordinated Health - Bethlehem
+Coordinated Health - East Stroudsburg
+Coos County Hospital
+Copper Queen Community Hospital
+Coral Gables Hospital
+Cornerstone Hospital of Austin
+Cornerstone Hospital of Houston at Clearlake
+Cornerstone Hospital of Houston at Medical Center
+Cornerstone Hospital of Round Rock
+Coshocton Regional Medical Center
+Cottage Health - Goleta Valley Cottage Hospital
+Cottage Health - Santa Barbara Cottage Hospital
+Cottage Health - Santa Ynez Valley Cottage Hospital
+Cottage Hospital
+Covington Medical Center
+Craig Hospital
+Crescent City Surgical Centre
+Crestwood Medical Center
+Crittenton Hospital Medical Center
+Crosby-Ironton Medical Center
+Crozer-Chester Medical Center
+Crystal River Health and Rehabilitation Center
+Cullman Regional Medical Center
+Cumberland County Hospital
+Cumberland Medical Center
+Curae Health - Lake Granbury Medical Center
+Curae Health - Parkridge Medical Center
+Curae Health - TriStar Southern Hills Medical Center
+Curry General Hospital
+CyFair Hospital
+Cypress Fairbanks Medical Center Hospital
+D.W. McMillan Memorial Hospital
+Danbury Hospital
+Daniel Drake Center for Post-Acute Care
+Danville Regional Medical Center
+Dartmouth-Hitchcock Medical Center
+Daviess Community Hospital
+Davis Hospital and Medical Center
+Davis Medical Center
+Dayton Children's Hospital
+Dayton VA Medical Center
+DCH Health System - DCH Regional Medical Center
+DCH Health System - Fayette Medical Center
+DCH Health System - Northport Medical Center
+DeKalb Health
+DeKalb Medical Center
+DeKalb Regional Medical Center
+Delano Regional Medical Center
+Delaney Radiology
+Delaware Valley Hospital
+Dell Seton Medical Center at UT
+Delta County Memorial Hospital
+Delta Regional Medical Center
+Denton Regional Medical Center
+Denver Health Medical Center
+Desert Regional Medical Center
+Desert Springs Hospital Medical Center
+Desert Valley Hospital
+Detar Healthcare System
+Detroit Medical Center - Children's Hospital of Michigan
+Detroit Medical Center - Detroit Receiving Hospital
+Detroit Medical Center - Harper University Hospital
+Detroit Medical Center - Huron Valley-Sinai Hospital
+Detroit Medical Center - Sinai-Grace Hospital
+Devon Hospital
+Dignity Health - Arroyo Grande Community Hospital
+Dignity Health - California Hospital Medical Center
+Dignity Health - Community Hospital of San Bernardino
+Dignity Health - Dominican Hospital
+Dignity Health - French Hospital Medical Center
+Dignity Health - Glendale Memorial Hospital and Health Center
+Dignity Health - Mark Twain Medical Center
+Dignity Health - Marian Regional Medical Center
+Dignity Health - Memorial Hospital Los Banos
+Dignity Health - Mercy General Hospital
+Dignity Health - Mercy Gilbert Medical Center
+Dignity Health - Mercy Hospital of Folsom
+Dignity Health - Mercy Medical Center - Merced
+Dignity Health - Mercy Medical Center - Mt. Shasta
+Dignity Health - Mercy Medical Center - Redding
+Dignity Health - Mercy San Juan Medical Center
+Dignity Health - Methodist Hospital of Sacramento
+Dignity Health - Northridge Hospital Medical Center
+Dignity Health - Saint Francis Memorial Hospital
+Dignity Health - Sequoia Hospital
+Dignity Health - Sierra Nevada Memorial Hospital
+Dignity Health - St. Bernardine Medical Center
+Dignity Health - St. Elizabeth Community Hospital
+Dignity Health - St. John's Hospital Camarillo
+Dignity Health - St. John's Pleasant Valley Hospital
+Dignity Health - St. John's Regional Medical Center
+Dignity Health - St. Joseph's Hospital and Medical Center (Phoenix)
+Dignity Health - St. Joseph's Medical Center (Stockton)
+Dignity Health - St. Joseph's Westgate Medical Center
+Dignity Health - St. Mary Medical Center (Long Beach)
+Dignity Health - St. Mary's Medical Center (San Francisco)
+Dignity Health - Woodland Memorial Hospital
+Dimmit Regional Hospital
+District One Hospital
+Doctors Community Hospital
+Doctors Hospital
+Doctors Hospital at Renaissance
+Doctors Hospital of Augusta
+Doctors Hospital of Laredo
+Doctors Hospital of Manteca
+Doctors Hospital of Modesto
+Doctors Hospital of Sarasota
+Doctors Medical Center - Modesto
+Doctors Medical Center - San Pablo
+Door County Medical Center
+Douglas County Hospital
+Doylestown Hospital
+Driscoll Children's Hospital
+Drumright Regional Hospital
+Dublin Methodist Hospital
+Duke Health - Duke Regional Hospital
+Duke Health - Duke Raleigh Hospital
+Duke Health - Duke University Hospital
+Duke LifePoint Healthcare - Central Carolina Hospital
+Duke LifePoint Healthcare - Frye Regional Medical Center
+Duke LifePoint Healthcare - Harris Regional Hospital
+Duke LifePoint Healthcare - Haywood Regional Medical Center
+Duke LifePoint Healthcare - Maria Parham Medical Center
+Duke LifePoint Healthcare - Marquette General Health System
+Duke LifePoint Healthcare - Person Memorial Hospital
+Duke LifePoint Healthcare - Rutherford Regional Health System
+Duke LifePoint Healthcare - Swain Community Hospital
+Duke LifePoint Healthcare - Twin County Regional Hospital
+Duke LifePoint Healthcare - Wilson Medical Center
+Dupont Hospital
+Dwight D. Eisenhower Army Medical Center
+East Alabama Medical Center
+East Cooper Medical Center
+East Georgia Regional Medical Center
+East Jefferson General Hospital
+East Liverpool City Hospital
+East Los Angeles Doctors Hospital
+East Morgan County Hospital
+East Ohio Regional Hospital
+East Orange General Hospital
+East Tennessee Children's Hospital
+East Texas Medical Center
+Eastern Connecticut Health Network - Manchester Memorial Hospital
+Eastern Connecticut Health Network - Rockville General Hospital
+Eastern Idaho Regional Medical Center
+Eastern Long Island Hospital
+Eastern Maine Medical Center
+Eastern New Mexico Medical Center
+Eastern Niagara Hospital
+Easton Hospital
+Edward Hines Jr. VA Hospital
+Edward Hospital
+Edward W. Sparrow Hospital
+Eisenhower Health
+El Camino Hospital
+El Centro Regional Medical Center
+Elbow Surgery Center of New Jersey
+Elgin Surgicare
+Elizabeth General Medical Center
+Elizabethtown Community Hospital
+Elkhart General Hospital
+Elkview General Hospital
+Elliot Hospital
+Ellis Hospital
+Elmhurst Hospital
+Elmhurst Hospital Center
+Elmwood Healthcare Center at the Springs
+Emanuel Medical Center
+Emerson Hospital
+Emory Decatur Hospital
+Emory Healthcare - Emory Johns Creek Hospital
+Emory Healthcare - Emory Midtown
+Emory Healthcare - Emory Saint Joseph's Hospital
+Emory Healthcare - Emory University Hospital
+Emory Hillandale Hospital
+Emory University Hospital Midtown
+Encompass Health Rehabilitation Hospital
+Encompass Health Rehabilitation Hospital of Abilene
+Encompass Health Rehabilitation Hospital of Albuquerque
+Encompass Health Rehabilitation Hospital of Alexandria
+Encompass Health Rehabilitation Hospital of Altamonte Springs
+Encompass Health Rehabilitation Hospital of Austin
+Encompass Health Rehabilitation Hospital of Birmingham
+Encompass Health Rehabilitation Hospital of City View (Fort Worth)
+Encompass Health Rehabilitation Hospital of Columbia
+Encompass Health Rehabilitation Hospital of Colorado Springs
+Encompass Health Rehabilitation Hospital of Dallas
+Encompass Health Rehabilitation Hospital of Dayton
+Encompass Health Rehabilitation Hospital of Desert Canyon
+Encompass Health Rehabilitation Hospital of Dothan
+Encompass Health Rehabilitation Hospital of East Valley
+Encompass Health Rehabilitation Hospital of Fort Smith
+Encompass Health Rehabilitation Hospital of Gadsden
+Encompass Health Rehabilitation Hospital of Harmarville
+Encompass Health Rehabilitation Hospital of Henderson
+Encompass Health Rehabilitation Hospital of Humble
+Encompass Health Rehabilitation Hospital of Jonesboro
+Encompass Health Rehabilitation Hospital of Kingsport
+Encompass Health Rehabilitation Hospital of Lake Charles
+Encompass Health Rehabilitation Hospital of Las Vegas
+Encompass Health Rehabilitation Hospital of Little Rock
+Encompass Health Rehabilitation Hospital of Lufkin
+Encompass Health Rehabilitation Hospital of Martin County
+Encompass Health Rehabilitation Hospital of Mechanical

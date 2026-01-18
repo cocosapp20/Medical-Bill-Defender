@@ -1,0 +1,165 @@
+version: '3.8'
+
+services:
+  # =============================================================================
+  # DATABASE
+  # =============================================================================
+  db:
+    image: postgres:15-alpine
+    container_name: mbd-postgres
+    environment:
+      POSTGRES_USER: mbd_user
+      POSTGRES_PASSWORD: mbd_password
+      POSTGRES_DB: medical_bill_defender
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mbd_user -d medical_bill_defender"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # =============================================================================
+  # REDIS (Message Broker)
+  # =============================================================================
+  redis:
+    image: redis:7-alpine
+    container_name: mbd-redis
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # =============================================================================
+  # API (The Manager)
+  # =============================================================================
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mbd-api
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    environment:
+      - DATABASE_URL=postgresql://mbd_user:mbd_password@db:5432/medical_bill_defender
+      - REDIS_URL=redis://redis:6379/0
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/1
+      - ENVIRONMENT=development
+    volumes:
+      - .:/app
+      - uploads_data:/data/uploads
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  # =============================================================================
+  # CELERY WORKER - User Facing Queue (The Fast Crew)
+  # =============================================================================
+  celery-worker-fast:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mbd-celery-fast
+    command: celery -A app.worker.celery_app worker --loglevel=info -Q user_facing,default --concurrency=4
+    environment:
+      - DATABASE_URL=postgresql://mbd_user:mbd_password@db:5432/medical_bill_defender
+      - REDIS_URL=redis://redis:6379/0
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/1
+    volumes:
+      - .:/app
+      - uploads_data:/data/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  # =============================================================================
+  # CELERY WORKER - Heavy Data Queue (The Strong Crew)
+  # =============================================================================
+  celery-worker-heavy:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mbd-celery-heavy
+    command: celery -A app.worker.celery_app worker --loglevel=info -Q heavy_data --concurrency=2
+    environment:
+      - DATABASE_URL=postgresql://mbd_user:mbd_password@db:5432/medical_bill_defender
+      - REDIS_URL=redis://redis:6379/0
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/1
+    volumes:
+      - .:/app
+      - uploads_data:/data/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    # Heavy worker needs more memory
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+
+  # =============================================================================
+  # CELERY BEAT (The Scheduler)
+  # =============================================================================
+  celery-beat:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mbd-celery-beat
+    command: celery -A app.worker.celery_app beat --loglevel=info
+    environment:
+      - DATABASE_URL=postgresql://mbd_user:mbd_password@db:5432/medical_bill_defender
+      - REDIS_URL=redis://redis:6379/0
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/1
+    volumes:
+      - .:/app
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  # =============================================================================
+  # FLOWER (Celery Monitoring Dashboard)
+  # =============================================================================
+  flower:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mbd-flower
+    command: celery -A app.worker.celery_app flower --port=5555
+    environment:
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/1
+    ports:
+      - "5555:5555"
+    depends_on:
+      - redis
+      - celery-worker-fast
+
+volumes:
+  postgres_data:
+  redis_data:
+  uploads_data:
+
+networks:
+  default:
+    name: mbd-network

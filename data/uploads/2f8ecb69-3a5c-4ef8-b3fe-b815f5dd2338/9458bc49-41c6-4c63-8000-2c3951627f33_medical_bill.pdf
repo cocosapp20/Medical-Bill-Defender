@@ -1,0 +1,37 @@
+REGIONAL MEDICAL CENTER
+456 Healthcare Boulevard
+Medical City, CA 94102
+Phone: (555) 123-4567
+
+PATIENT STATEMENT
+
+Date: January 10, 2026
+Account Number: ACC-2026-78901
+Patient: John Smith
+Service Date: January 5, 2026
+
+==================================================
+ITEMIZED CHARGES
+==================================================
+
+Description                          Code      Qty    Amount
+----------------------------------------------------------
+Emergency Room Visit, Level 4        99284      1    $850.00
+CT Scan, Head without Contrast       70450      1    $1,250.00
+Complete Blood Count (CBC)           85025      1    $175.00
+Basic Metabolic Panel                80048      1    $225.00
+Chest X-Ray, 2 Views                 71046      1    $350.00
+IV Infusion, First Hour              96365      1    $425.00
+Pharmacy - Medication Admin          J1234      1    $185.00
+
+----------------------------------------------------------
+SUBTOTAL:                                         $3,460.00
+
+Insurance Adjustment:                             -$1,200.00
+Insurance Payment:                                -$1,500.00
+----------------------------------------------------------
+PATIENT RESPONSIBILITY:                           $760.00
+
+Payment Due Within 30 Days
+
+Questions? Call our billing department at (555) 123-4567

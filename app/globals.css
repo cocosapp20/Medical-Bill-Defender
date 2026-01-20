@@ -1,0 +1,209 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Warm, trustworthy theme for people under financial stress */
+:root {
+  --color-cream: 253, 251, 247;
+  --color-charcoal: 45, 42, 38;
+  --color-coral: 224, 122, 95;
+  --color-sage: 123, 158, 124;
+  --color-teal: 61, 90, 108;
+}
+
+body {
+  color: rgb(var(--color-charcoal));
+  background: rgb(var(--color-cream));
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Warm text selection */
+::selection {
+  background-color: rgba(224, 122, 95, 0.25);
+  color: rgb(45, 42, 38);
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar - warm theme */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(45, 42, 38, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(45, 42, 38, 0.15);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(45, 42, 38, 0.25);
+}
+
+/* Base layer overrides */
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: Georgia, Cambria, 'Times New Roman', serif;
+    font-weight: 400;
+  }
+}
+
+/* Utility classes */
+@layer utilities {
+  /* Paper-like card */
+  .paper {
+    background: white;
+    box-shadow:
+      0 1px 3px rgba(45, 42, 38, 0.05),
+      0 4px 12px rgba(45, 42, 38, 0.08);
+    border-radius: 1rem;
+  }
+
+  .paper-subtle {
+    background: white;
+    box-shadow: 0 1px 3px rgba(45, 42, 38, 0.06);
+    border-radius: 0.75rem;
+  }
+
+  /* Soft elevation */
+  .elevation-1 {
+    box-shadow: 0 1px 2px rgba(45, 42, 38, 0.04), 0 1px 3px rgba(45, 42, 38, 0.08);
+  }
+
+  .elevation-2 {
+    box-shadow: 0 4px 6px rgba(45, 42, 38, 0.04), 0 2px 4px rgba(45, 42, 38, 0.06);
+  }
+
+  .elevation-3 {
+    box-shadow: 0 10px 15px rgba(45, 42, 38, 0.05), 0 4px 6px rgba(45, 42, 38, 0.05);
+  }
+
+  /* Warm gradient backgrounds */
+  .bg-warm-gradient {
+    background: linear-gradient(180deg, #FDFBF7 0%, #FAF6EE 100%);
+  }
+
+  .bg-sage-gradient {
+    background: linear-gradient(180deg, #F8FAF8 0%, #F4F7F4 100%);
+  }
+
+  /* Hand-drawn style underline */
+  .underline-sketch {
+    position: relative;
+    display: inline-block;
+  }
+
+  .underline-sketch::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 100%;
+    height: 3px;
+    background: rgba(224, 122, 95, 0.4);
+    border-radius: 2px;
+    transform: rotate(-0.5deg);
+  }
+
+  /* Highlight effect */
+  .highlight {
+    background: linear-gradient(180deg, transparent 60%, rgba(224, 122, 95, 0.2) 60%);
+  }
+
+  .highlight-sage {
+    background: linear-gradient(180deg, transparent 60%, rgba(123, 158, 124, 0.2) 60%);
+  }
+
+  /* Gentle text shadow for readability */
+  .text-shadow-warm {
+    text-shadow: 0 1px 2px rgba(45, 42, 38, 0.08);
+  }
+
+  /* Interactive button states */
+  .btn-primary {
+    @apply bg-coral-500 text-white px-6 py-3 rounded-xl font-medium;
+    @apply hover:bg-coral-600 active:bg-coral-700;
+    @apply transition-all duration-200;
+    @apply shadow-warm-md hover:shadow-warm-lg;
+  }
+
+  .btn-secondary {
+    @apply bg-white text-charcoal-700 px-6 py-3 rounded-xl font-medium;
+    @apply border border-charcoal-200 hover:border-charcoal-300;
+    @apply hover:bg-charcoal-50;
+    @apply transition-all duration-200;
+    @apply shadow-warm-sm hover:shadow-warm-md;
+  }
+
+  .btn-teal {
+    @apply bg-teal-600 text-white px-6 py-3 rounded-xl font-medium;
+    @apply hover:bg-teal-700 active:bg-teal-800;
+    @apply transition-all duration-200;
+    @apply shadow-warm-md hover:shadow-warm-lg;
+  }
+}
+
+/* Animation helpers */
+@keyframes subtle-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.animate-subtle-bounce {
+  animation: subtle-bounce 3s ease-in-out infinite;
+}
+
+/* Stagger animation for lists */
+.stagger-children > * {
+  opacity: 0;
+  animation: slideUp 0.5s ease-out forwards;
+}
+
+.stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-children > *:nth-child(2) { animation-delay: 100ms; }
+.stagger-children > *:nth-child(3) { animation-delay: 200ms; }
+.stagger-children > *:nth-child(4) { animation-delay: 300ms; }
+.stagger-children > *:nth-child(5) { animation-delay: 400ms; }
+.stagger-children > *:nth-child(6) { animation-delay: 500ms; }
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Focus styles for accessibility */
+:focus-visible {
+  outline: 2px solid rgba(224, 122, 95, 0.5);
+  outline-offset: 2px;
+}
+
+/* Form inputs */
+input:not([type="checkbox"]):not([type="radio"]),
+textarea,
+select {
+  @apply bg-white border border-charcoal-200 rounded-lg px-4 py-3;
+  @apply text-charcoal-700 placeholder-charcoal-300;
+  @apply focus:border-coral-400 focus:ring-2 focus:ring-coral-100;
+  @apply transition-colors duration-200;
+}
+
+/* Print styles */
+@media print {
+  body {
+    background: white;
+  }
+}

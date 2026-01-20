@@ -1,0 +1,926 @@
+// Medical Bill Defender - Prisma Schema
+// Database: PostgreSQL (Supabase or Neon)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL") // For migrations (Supabase pooler workaround)
+}
+
+// ============================================================================
+// ENUMS
+// ============================================================================
+
+enum BillStatus {
+  uploaded
+  processing_ocr
+  ocr_complete
+  awaiting_confirmation
+  analyzing
+  analysis_complete
+  letter_generated
+  letter_sent
+  response_received
+  resolved
+  closed
+}
+
+enum LetterType {
+  charity_request
+  price_dispute
+  coding_dispute
+  balance_billing
+  comprehensive
+  follow_up
+  escalation
+}
+
+enum UpdateType {
+  letter_sent
+  response_received
+  phone_call
+  bill_reduced
+  bill_eliminated
+  payment_plan_offered
+  denied
+  sent_to_collections
+  other
+}
+
+enum PaymentStatus {
+  pending
+  succeeded
+  failed
+  refunded
+}
+
+enum ProductType {
+  full_audit
+  related_bills
+  follow_up_pack
+  rush_processing
+}
+
+enum NotificationChannel {
+  email
+  sms
+  push
+  in_app
+}
+
+enum NotificationStatus {
+  pending
+  sent
+  delivered
+  failed
+  opened
+  clicked
+}
+
+enum NotificationType {
+  welcome
+  profile_incomplete
+  upload_complete
+  ocr_needs_review
+  report_ready
+  report_ready_charity
+  letter_ready
+  letter_reminder
+  letter_sent_confirmed
+  check_in
+  follow_up_reminder
+  resolution_win
+  resolution_partial
+  resolution_denied
+  payment_success
+  payment_failed
+  refund_issued
+  referral_reminder
+}
+
+enum HospitalType {
+  acute_care
+  critical_access
+  psychiatric
+  rehabilitation
+  long_term_care
+  childrens
+  specialty
+  other
+}
+
+// ============================================================================
+// USER & AUTHENTICATION
+// ============================================================================
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  emailVerified DateTime? @map("email_verified")
+  phone         String?
+  phoneVerified DateTime? @map("phone_verified")
+
+  // Profile
+  firstName String? @map("first_name")
+  lastName  String? @map("last_name")
+  state     String? @db.VarChar(2)
+  zipCode   String? @map("zip_code") @db.VarChar(10)
+
+  // Financial info (for charity calculation)
+  householdSize     Int?    @map("household_size")
+  annualIncomeRange String? @map("annual_income_range") // e.g., "40000-60000"
+
+  // Notification preferences
+  notificationEmail Boolean @default(true) @map("notification_email")
+  notificationSms   Boolean @default(false) @map("notification_sms")
+  notificationPush  Boolean @default(true) @map("notification_push")
+
+  // Quiet hours (stored as "HH:MM" strings)
+  quietHoursStart String? @map("quiet_hours_start") @db.VarChar(5)
+  quietHoursEnd   String? @map("quiet_hours_end") @db.VarChar(5)
+  timezone        String  @default("America/Chicago")
+
+  // Stripe
+  stripeCustomerId String? @unique @map("stripe_customer_id")
+
+  // Referral
+  referralCode    String?  @unique @map("referral_code")
+  referredByCode  String?  @map("referred_by_code")
+  referralCredits Int      @default(0) @map("referral_credits") // cents
+
+  // Timestamps
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  lastLoginAt DateTime? @map("last_login_at")
+
+  // Relations
+  bills                Bill[]
+  payments             Payment[]
+  notifications        Notification[]
+  sessions             Session[]
+  accounts             Account[]
+  pushSubscriptions    PushSubscription[]
+  notificationSettings NotificationSetting[]
+
+  @@map("users")
+}
+
+// NextAuth.js models
+model Account {
+  id                String  @id @default(cuid())
+  userId            String  @map("user_id")
+  type              String
+  provider          String
+  providerAccountId String  @map("provider_account_id")
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique @map("session_token")
+  userId       String   @map("user_id")
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+  @@map("verification_tokens")
+}
+
+// Magic link tokens (separate from NextAuth verification)
+model MagicLinkToken {
+  id        String   @id @default(cuid())
+  email     String
+  token     String   @unique
+  expires   DateTime
+  used      Boolean  @default(false)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([email])
+  @@index([token])
+  @@map("magic_link_tokens")
+}
+
+// ============================================================================
+// BILLS & ANALYSIS
+// ============================================================================
+
+model Bill {
+  id     String @id @default(cuid())
+  userId String @map("user_id")
+
+  // Bill info
+  hospitalName String?   @map("hospital_name")
+  hospitalCcn  String?   @map("hospital_ccn") @db.VarChar(20) // CMS Certification Number
+  dateOfService DateTime? @map("date_of_service") @db.Date
+  totalBilled  Decimal?  @map("total_billed") @db.Decimal(10, 2)
+  accountNumber String?  @map("account_number")
+
+  // Patient info on bill (may differ from user)
+  patientName String? @map("patient_name")
+
+  // User-provided context
+  hasInsurance     Boolean? @map("has_insurance")
+  insuranceCovered Boolean? @map("insurance_covered")
+  isEmergency      Boolean? @map("is_emergency")
+  userNotes        String?  @map("user_notes") @db.Text
+
+  // Status
+  status BillStatus @default(uploaded)
+
+  // Files (S3 keys)
+  originalFileKey  String? @map("original_file_key") @db.VarChar(500)
+  originalFileType String? @map("original_file_type") @db.VarChar(50) // pdf, jpg, png, heic
+  originalFileName String? @map("original_file_name")
+  fileSizeBytes    Int?    @map("file_size_bytes")
+
+  // OCR results
+  ocrCompletedAt DateTime? @map("ocr_completed_at")
+  ocrConfidence  Decimal?  @map("ocr_confidence") @db.Decimal(3, 2) // 0.00 to 1.00
+  extractedText  String?   @map("extracted_text") @db.Text
+  ocrJobId       String?   @map("ocr_job_id") // AWS Textract job ID
+
+  // User confirmed extracted data
+  userConfirmedAt DateTime? @map("user_confirmed_at")
+
+  // Timestamps
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  user         User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  hospital     Hospital?      @relation(fields: [hospitalCcn], references: [ccn])
+  lineItems    BillLineItem[]
+  analysis     Analysis?
+  letters      Letter[]
+  caseUpdates  CaseUpdate[]
+  payments     Payment[]
+  notifications Notification[]
+
+  @@index([userId])
+  @@index([status])
+  @@index([hospitalCcn])
+  @@index([createdAt])
+  @@map("bills")
+}
+
+model BillLineItem {
+  id     String @id @default(cuid())
+  billId String @map("bill_id")
+
+  // Item details (extracted from OCR)
+  lineNumber   Int?    @map("line_number")
+  description  String? @db.Text
+  cptCode      String? @map("cpt_code") @db.VarChar(10)
+  revenueCode  String? @map("revenue_code") @db.VarChar(10)
+  quantity     Int     @default(1)
+  unitPrice    Decimal? @map("unit_price") @db.Decimal(10, 2)
+  billedAmount Decimal @map("billed_amount") @db.Decimal(10, 2)
+
+  // Service date (if different per line)
+  serviceDate DateTime? @map("service_date") @db.Date
+
+  // Analysis results
+  fairPrice       Decimal? @map("fair_price") @db.Decimal(10, 2)
+  medicareRate    Decimal? @map("medicare_rate") @db.Decimal(10, 2)
+  markupPercentage Decimal? @map("markup_percentage") @db.Decimal(7, 2)
+
+  // Flags
+  flagOverpriced    Boolean @default(false) @map("flag_overpriced")
+  flagCodingError   Boolean @default(false) @map("flag_coding_error")
+  flagDuplicate     Boolean @default(false) @map("flag_duplicate")
+  flagUnbundled     Boolean @default(false) @map("flag_unbundled")
+  flagNotReceived   Boolean @default(false) @map("flag_not_received") // User says they didn't receive this
+
+  // Notes
+  analysisNotes String? @map("analysis_notes") @db.Text
+  userNotes     String? @map("user_notes") @db.Text
+
+  // Confidence from OCR
+  ocrConfidence Decimal? @map("ocr_confidence") @db.Decimal(3, 2)
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  bill Bill @relation(fields: [billId], references: [id], onDelete: Cascade)
+
+  @@index([billId])
+  @@index([cptCode])
+  @@map("bill_line_items")
+}
+
+model Analysis {
+  id     String @id @default(cuid())
+  billId String @unique @map("bill_id")
+
+  // Overall results
+  potentialSavingsLow  Decimal? @map("potential_savings_low") @db.Decimal(10, 2)
+  potentialSavingsHigh Decimal? @map("potential_savings_high") @db.Decimal(10, 2)
+  issuesFound          Int      @default(0) @map("issues_found")
+
+  // 1. Charity Care Check
+  charityEligible           Boolean  @default(false) @map("charity_eligible")
+  charityFplPercentage      Decimal? @map("charity_fpl_percentage") @db.Decimal(5, 2)
+  charityDiscountPercentage Decimal? @map("charity_discount_percentage") @db.Decimal(5, 2)
+  charityPotentialSavings   Decimal? @map("charity_potential_savings") @db.Decimal(10, 2)
+  charityNotes              String?  @map("charity_notes") @db.Text
+  charityPolicyUrl          String?  @map("charity_policy_url") @db.Text
+
+  // 2. Price Comparison Check
+  priceIssuesFound   Int      @default(0) @map("price_issues_found")
+  priceTotalOvercharge Decimal? @map("price_total_overcharge") @db.Decimal(10, 2)
+  priceNotes         String?  @map("price_notes") @db.Text
+
+  // 3. Coding Error Check
+  codingErrorsFound Int     @default(0) @map("coding_errors_found")
+  codingErrorTypes  String? @map("coding_error_types") // JSON array of error types
+  codingNotes       String? @map("coding_notes") @db.Text
+
+  // 4. Balance Billing Check (No Surprises Act)
+  balanceBillingViolation Boolean @default(false) @map("balance_billing_violation")
+  balanceBillingAmount    Decimal? @map("balance_billing_amount") @db.Decimal(10, 2)
+  balanceBillingNotes     String? @map("balance_billing_notes") @db.Text
+
+  // 5. Settlement Strategy
+  recommendedOffer   Decimal? @map("recommended_offer") @db.Decimal(10, 2)
+  settlementStrategy String?  @map("settlement_strategy") @db.VarChar(50) // lump_sum, payment_plan, charity_first
+  settlementNotes    String?  @map("settlement_notes") @db.Text
+
+  // Processing metadata
+  processingTimeMs Int?      @map("processing_time_ms")
+  completedAt      DateTime? @map("completed_at")
+  createdAt        DateTime  @default(now()) @map("created_at")
+  updatedAt        DateTime  @updatedAt @map("updated_at")
+
+  // Relations
+  bill    Bill     @relation(fields: [billId], references: [id], onDelete: Cascade)
+  letters Letter[]
+
+  @@map("analyses")
+}
+
+model Letter {
+  id         String  @id @default(cuid())
+  billId     String  @map("bill_id")
+  analysisId String? @map("analysis_id")
+
+  // Letter content
+  letterType LetterType @map("letter_type")
+  subject    String?
+  content    String     @db.Text
+  contentHtml String?   @map("content_html") @db.Text // For PDF generation
+
+  // Hospital contact (snapshot at time of generation)
+  recipientName    String? @map("recipient_name")
+  recipientEmail   String? @map("recipient_email")
+  recipientPhone   String? @map("recipient_phone") @db.VarChar(20)
+  recipientAddress String? @map("recipient_address") @db.Text
+  recipientFax     String? @map("recipient_fax") @db.VarChar(20)
+
+  // Generated PDF
+  pdfFileKey String? @map("pdf_file_key") @db.VarChar(500)
+
+  // Tracking
+  viewedAt     DateTime? @map("viewed_at")
+  downloadedAt DateTime? @map("downloaded_at")
+  copiedAt     DateTime? @map("copied_at")
+  sentAt       DateTime? @map("sent_at") // User-reported
+  sentMethod   String?   @map("sent_method") @db.VarChar(50) // email, mail, fax
+
+  // Version tracking (if user requests regeneration)
+  version Int @default(1)
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  bill     Bill      @relation(fields: [billId], references: [id], onDelete: Cascade)
+  analysis Analysis? @relation(fields: [analysisId], references: [id])
+
+  @@index([billId])
+  @@map("letters")
+}
+
+model CaseUpdate {
+  id     String @id @default(cuid())
+  billId String @map("bill_id")
+
+  // Update details
+  updateType UpdateType @map("update_type")
+  notes      String?    @db.Text
+
+  // If response received
+  hospitalResponse String? @map("hospital_response") @db.Text
+
+  // If resolved
+  finalAmount   Decimal? @map("final_amount") @db.Decimal(10, 2)
+  savingsAmount Decimal? @map("savings_amount") @db.Decimal(10, 2)
+
+  // File attachment (e.g., hospital response letter)
+  attachmentKey  String? @map("attachment_key") @db.VarChar(500)
+  attachmentName String? @map("attachment_name")
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  // Relations
+  bill Bill @relation(fields: [billId], references: [id], onDelete: Cascade)
+
+  @@index([billId])
+  @@index([updateType])
+  @@map("case_updates")
+}
+
+// ============================================================================
+// PAYMENTS
+// ============================================================================
+
+model Payment {
+  id     String @id @default(cuid())
+  userId String @map("user_id")
+  billId String? @map("bill_id")
+
+  // Stripe
+  stripePaymentIntentId    String? @unique @map("stripe_payment_intent_id")
+  stripeCheckoutSessionId  String? @unique @map("stripe_checkout_session_id")
+  stripeChargeId           String? @map("stripe_charge_id")
+
+  // Amount
+  amountCents Int    @map("amount_cents")
+  currency    String @default("usd") @db.VarChar(3)
+
+  // Discounts applied
+  discountCents  Int?    @default(0) @map("discount_cents")
+  discountReason String? @map("discount_reason") // referral, promo_code, etc.
+  promoCode      String? @map("promo_code")
+
+  // Status
+  status PaymentStatus @default(pending)
+
+  // Product
+  productType ProductType @map("product_type")
+
+  // Refund info
+  refundedAt     DateTime? @map("refunded_at")
+  refundReason   String?   @map("refund_reason")
+  refundAmountCents Int?   @map("refund_amount_cents")
+
+  // Metadata
+  receiptUrl String? @map("receipt_url") @db.Text
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  user User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  bill Bill? @relation(fields: [billId], references: [id])
+
+  @@index([userId])
+  @@index([billId])
+  @@index([status])
+  @@map("payments")
+}
+
+// ============================================================================
+// REFERENCE DATA: HOSPITALS
+// ============================================================================
+
+model Hospital {
+  id  String @id @default(cuid())
+  ccn String @unique @db.VarChar(20) // CMS Certification Number
+
+  // Basic info
+  name    String
+  address String? @db.Text
+  city    String? @db.VarChar(100)
+  state   String? @db.VarChar(2)
+  zipCode String? @map("zip_code") @db.VarChar(10)
+  county  String? @db.VarChar(100)
+
+  // Type
+  isNonprofit  Boolean?     @map("is_nonprofit")
+  hospitalType HospitalType? @map("hospital_type")
+
+  // System/network
+  healthSystemName String? @map("health_system_name")
+  healthSystemId   String? @map("health_system_id")
+
+  // Charity care info
+  charityCareUrl               String? @map("charity_care_url") @db.Text
+  charityCareIncomeLimitFree   Int?    @map("charity_care_income_limit_free") // % of FPL for free care
+  charityCareIncomeLimitDiscount Int?  @map("charity_care_income_limit_discount") // % of FPL for discount
+  charityCareNotes             String? @map("charity_care_notes") @db.Text
+
+  // Price transparency
+  priceFileUrl        String?   @map("price_file_url") @db.Text
+  priceFileLastUpdated DateTime? @map("price_file_last_updated")
+  priceFileStatus     String?   @map("price_file_status") @db.VarChar(50) // found, not_found, invalid, processing
+
+  // Contact info
+  billingEmail   String? @map("billing_email")
+  billingPhone   String? @map("billing_phone") @db.VarChar(20)
+  billingAddress String? @map("billing_address") @db.Text
+  billingFax     String? @map("billing_fax") @db.VarChar(20)
+  mainPhone      String? @map("main_phone") @db.VarChar(20)
+  website        String? @db.Text
+
+  // CMS data
+  cmsProviderType String? @map("cms_provider_type")
+  cmsOwnershipType String? @map("cms_ownership_type")
+  cmsBedCount     Int?    @map("cms_bed_count")
+
+  // Metadata
+  lastVerifiedAt DateTime? @map("last_verified_at")
+  dataSource     String?   @map("data_source") // cms, manual, scraped
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  bills          Bill[]
+  hospitalPrices HospitalPrice[]
+
+  @@index([state])
+  @@index([zipCode])
+  @@index([name])
+  @@map("hospitals")
+}
+
+// ============================================================================
+// REFERENCE DATA: PROCEDURE PRICES
+// ============================================================================
+
+model ProcedurePrice {
+  id String @id @default(cuid())
+
+  // Procedure identification
+  cptCode     String  @map("cpt_code") @db.VarChar(10)
+  description String? @db.Text
+  category    String? @db.VarChar(100) // radiology, surgery, lab, etc.
+
+  // National benchmark prices
+  medicareFacilityRate    Decimal? @map("medicare_facility_rate") @db.Decimal(10, 2)
+  medicareNonFacilityRate Decimal? @map("medicare_non_facility_rate") @db.Decimal(10, 2)
+  fairCashPriceLow        Decimal? @map("fair_cash_price_low") @db.Decimal(10, 2)
+  fairCashPriceHigh       Decimal? @map("fair_cash_price_high") @db.Decimal(10, 2)
+  fairCashPriceMedian     Decimal? @map("fair_cash_price_median") @db.Decimal(10, 2)
+
+  // Regional adjustments (optional - can calculate on the fly)
+  state  String? @db.VarChar(2)
+  region String? @db.VarChar(50)
+
+  // Metadata
+  source       String?   @db.VarChar(100) // cms_pfs, fair_health, manual
+  effectiveDate DateTime? @map("effective_date") @db.Date
+  lastUpdated  DateTime? @map("last_updated")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@unique([cptCode, state])
+  @@index([cptCode])
+  @@index([category])
+  @@map("procedure_prices")
+}
+
+// Hospital-specific prices (from price transparency files)
+model HospitalPrice {
+  id         String @id @default(cuid())
+  hospitalId String @map("hospital_id")
+
+  // Procedure identification
+  cptCode     String  @map("cpt_code") @db.VarChar(10)
+  description String? @db.Text
+
+  // Prices
+  grossCharge        Decimal? @map("gross_charge") @db.Decimal(10, 2) // Chargemaster price
+  cashPrice          Decimal? @map("cash_price") @db.Decimal(10, 2) // Self-pay/uninsured
+  minNegotiatedRate  Decimal? @map("min_negotiated_rate") @db.Decimal(10, 2)
+  maxNegotiatedRate  Decimal? @map("max_negotiated_rate") @db.Decimal(10, 2)
+
+  // Payer-specific rates (JSON for flexibility)
+  payerRates Json? @map("payer_rates") // { "Aetna": 500, "BCBS": 450, ... }
+
+  // Metadata
+  lastUpdated DateTime? @map("last_updated")
+  source      String?   @db.VarChar(100) // price_transparency_file, manual
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  hospital Hospital @relation(fields: [hospitalId], references: [id], onDelete: Cascade)
+
+  @@unique([hospitalId, cptCode])
+  @@index([hospitalId])
+  @@index([cptCode])
+  @@map("hospital_prices")
+}
+
+// NCCI Edits (for unbundling detection)
+model NcciEdit {
+  id String @id @default(cuid())
+
+  // Column 1 = comprehensive code, Column 2 = component code
+  comprehensiveCode String @map("comprehensive_code") @db.VarChar(10)
+  componentCode     String @map("component_code") @db.VarChar(10)
+
+  // Modifier indicator
+  // 0 = never allowed together
+  // 1 = allowed with modifier (e.g., -59, -XE, -XP, -XS, -XU)
+  // 9 = not applicable
+  modifierIndicator Int @map("modifier_indicator")
+
+  // Effective dates
+  effectiveDate    DateTime  @map("effective_date") @db.Date
+  terminationDate  DateTime? @map("termination_date") @db.Date
+
+  // Edit type
+  editType String @map("edit_type") @db.VarChar(50) // ptp_edits, medically_unlikely
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@unique([comprehensiveCode, componentCode, effectiveDate])
+  @@index([comprehensiveCode])
+  @@index([componentCode])
+  @@map("ncci_edits")
+}
+
+// Federal Poverty Level guidelines (updated annually)
+model FederalPovertyLevel {
+  id   String @id @default(cuid())
+  year Int
+
+  // Contiguous 48 states + DC
+  baseAmount       Int @map("base_amount") // For 1-person household
+  perPersonAmount  Int @map("per_person_amount") // Additional per person
+
+  // Alaska (higher)
+  alaskaBaseAmount      Int @map("alaska_base_amount")
+  alaskaPerPersonAmount Int @map("alaska_per_person_amount")
+
+  // Hawaii (higher)
+  hawaiiBaseAmount      Int @map("hawaii_base_amount")
+  hawaiiPerPersonAmount Int @map("hawaii_per_person_amount")
+
+  effectiveDate DateTime @map("effective_date") @db.Date
+  source        String?  @db.VarChar(255) // URL to HHS guidelines
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@unique([year])
+  @@map("federal_poverty_levels")
+}
+
+// ============================================================================
+// NOTIFICATIONS
+// ============================================================================
+
+model Notification {
+  id     String  @id @default(cuid())
+  userId String  @map("user_id")
+  billId String? @map("bill_id")
+
+  // Type and channel
+  channel          NotificationChannel @map("channel")
+  notificationType NotificationType    @map("notification_type")
+
+  // Content
+  title   String?
+  subject String? // For email
+  body    String  @db.Text
+  url     String? // Action URL
+
+  // Status
+  status    NotificationStatus @default(pending)
+  sentAt    DateTime?          @map("sent_at")
+  deliveredAt DateTime?        @map("delivered_at")
+  openedAt  DateTime?          @map("opened_at")
+  clickedAt DateTime?          @map("clicked_at")
+  failedAt  DateTime?          @map("failed_at")
+  failureReason String?        @map("failure_reason") @db.Text
+
+  // External IDs
+  externalId String? @map("external_id") // Resend/Twilio message ID
+
+  // Metadata
+  metadata Json? // Additional data for debugging
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  // Relations
+  user User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  bill Bill? @relation(fields: [billId], references: [id])
+
+  @@index([userId])
+  @@index([billId])
+  @@index([notificationType])
+  @@index([status])
+  @@index([createdAt])
+  @@map("notifications")
+}
+
+// User notification preferences (granular control)
+model NotificationSetting {
+  id     String @id @default(cuid())
+  userId String @map("user_id")
+
+  notificationType NotificationType @map("notification_type")
+
+  // Channel preferences for this notification type
+  emailEnabled Boolean @default(true) @map("email_enabled")
+  smsEnabled   Boolean @default(false) @map("sms_enabled")
+  pushEnabled  Boolean @default(true) @map("push_enabled")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, notificationType])
+  @@map("notification_settings")
+}
+
+// Push notification subscriptions (Web Push API)
+model PushSubscription {
+  id     String @id @default(cuid())
+  userId String @map("user_id")
+
+  // Web Push subscription object
+  endpoint String @db.Text
+  p256dh   String // Public key
+  auth     String // Auth secret
+
+  // Device info
+  userAgent  String? @map("user_agent") @db.Text
+  deviceName String? @map("device_name")
+
+  // Status
+  isActive Boolean @default(true) @map("is_active")
+  lastUsedAt DateTime? @map("last_used_at")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, endpoint])
+  @@index([userId])
+  @@map("push_subscriptions")
+}
+
+// ============================================================================
+// ADMIN & ANALYTICS
+// ============================================================================
+
+// Admin users (separate from regular users for security)
+model AdminUser {
+  id            String  @id @default(cuid())
+  email         String  @unique
+  passwordHash  String  @map("password_hash")
+  name          String?
+  role          String  @default("admin") // admin, super_admin
+
+  // 2FA
+  totpSecret    String? @map("totp_secret")
+  totpEnabled   Boolean @default(false) @map("totp_enabled")
+
+  // Status
+  isActive      Boolean @default(true) @map("is_active")
+  lastLoginAt   DateTime? @map("last_login_at")
+  lastLoginIp   String?   @map("last_login_ip")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  auditLogs AuditLog[]
+
+  @@map("admin_users")
+}
+
+// Audit log for compliance
+model AuditLog {
+  id          String  @id @default(cuid())
+  adminUserId String? @map("admin_user_id")
+  userId      String? @map("user_id") // If action relates to a user
+  billId      String? @map("bill_id") // If action relates to a bill
+
+  // Action details
+  action      String // view_bill, download_report, manual_analysis, etc.
+  resource    String // users, bills, analyses, etc.
+  resourceId  String? @map("resource_id")
+
+  // Request info
+  ipAddress   String? @map("ip_address")
+  userAgent   String? @map("user_agent") @db.Text
+
+  // Additional context
+  metadata    Json?
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  // Relations
+  adminUser AdminUser? @relation(fields: [adminUserId], references: [id])
+
+  @@index([adminUserId])
+  @@index([userId])
+  @@index([billId])
+  @@index([action])
+  @@index([createdAt])
+  @@map("audit_logs")
+}
+
+// Promo codes
+model PromoCode {
+  id   String @id @default(cuid())
+  code String @unique
+
+  // Discount
+  discountType   String @map("discount_type") // percentage, fixed
+  discountAmount Int    @map("discount_amount") // Percentage (0-100) or cents
+
+  // Limits
+  maxUses       Int?      @map("max_uses")
+  currentUses   Int       @default(0) @map("current_uses")
+  expiresAt     DateTime? @map("expires_at")
+
+  // Restrictions
+  minPurchaseCents Int?    @map("min_purchase_cents")
+  applicableProducts String? @map("applicable_products") // JSON array of ProductType
+
+  // Status
+  isActive Boolean @default(true) @map("is_active")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("promo_codes")
+}
+
+// ============================================================================
+// BACKGROUND JOBS (for tracking)
+// ============================================================================
+
+model BackgroundJob {
+  id String @id @default(cuid())
+
+  // Job info
+  jobType   String @map("job_type") // process_ocr, analyze_bill, send_notification, etc.
+  jobId     String @map("job_id") // BullMQ job ID
+  queueName String @map("queue_name")
+
+  // Related entities
+  billId String? @map("bill_id")
+  userId String? @map("user_id")
+
+  // Status
+  status      String    @default("pending") // pending, processing, completed, failed
+  attempts    Int       @default(0)
+  maxAttempts Int       @default(3) @map("max_attempts")
+  lastError   String?   @map("last_error") @db.Text
+  completedAt DateTime? @map("completed_at")
+  failedAt    DateTime? @map("failed_at")
+
+  // Timing
+  startedAt  DateTime? @map("started_at")
+  durationMs Int?      @map("duration_ms")
+
+  // Input/output
+  input  Json?
+  output Json?
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([jobType])
+  @@index([billId])
+  @@index([status])
+  @@index([createdAt])
+  @@map("background_jobs")
+}

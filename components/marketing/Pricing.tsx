@@ -86,16 +86,33 @@ export function Pricing() {
           </div>
         </div>
 
-        {/* Why this price */}
-        <div className="mt-20 border-l-2 border-charcoal-200 pl-8 max-w-2xl">
-          <span className="text-editorial-sm uppercase tracking-[0.2em] text-charcoal-400 mb-4 block">
-            Why $79?
-          </span>
-          <p className="text-charcoal-500 leading-relaxed">
-            Low enough that almost anyone can afford it. High enough to cover
-            our costs and keep improving. We don't take a percentage because
-            your win should be 100% yours.
-          </p>
+        {/* Refund Guarantees */}
+        <div className="mt-20 grid md:grid-cols-2 gap-6">
+          {/* Why this price */}
+          <div className="border-l-2 border-charcoal-200 pl-8">
+            <span className="text-editorial-sm uppercase tracking-[0.2em] text-charcoal-400 mb-4 block">
+              Why $79?
+            </span>
+            <p className="text-charcoal-500 leading-relaxed">
+              Low enough that almost anyone can afford it. High enough to cover
+              our costs and keep improving. We don't take a percentage because
+              your win should be 100% yours.
+            </p>
+          </div>
+
+          {/* Free Care Refund */}
+          <div className="border-l-2 border-sage-500 bg-sage-50/50 pl-8 pr-6 py-6">
+            <span className="text-editorial-sm uppercase tracking-[0.2em] text-sage-600 mb-4 block">
+              Free Care Guarantee
+            </span>
+            <h3 className="font-display text-xl text-charcoal-800 mb-2">
+              Qualify for 100% free care? <span className="italic text-sage-600">Get your $79 back.</span>
+            </h3>
+            <p className="text-charcoal-500 leading-relaxed text-sm">
+              If our analysis shows you qualify for complete charity care based on your income,
+              we'll refund your full payment. You shouldn't pay us when your entire bill could be eliminated.
+            </p>
+          </div>
         </div>
       </div>
     </section>

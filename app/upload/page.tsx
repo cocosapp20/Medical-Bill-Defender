@@ -50,14 +50,14 @@ function StepIndicator({ currentStep }: { currentStep: Step }) {
 
   return (
     <div className="border-y border-charcoal-100 py-6 mb-12">
-      <div className="flex items-center justify-between max-w-2xl mx-auto">
+      <div className="flex items-center justify-center gap-4 sm:gap-8">
         {steps.map((step, index) => {
           const isActive = index === currentIndex;
           const isCompleted = index < currentIndex;
 
           return (
             <div key={step.id} className="flex items-center">
-              <div className="flex items-center gap-3">
+              <div className="flex flex-col items-center gap-1">
                 <span
                   className={`font-display text-2xl transition-colors ${
                     isActive
@@ -70,7 +70,7 @@ function StepIndicator({ currentStep }: { currentStep: Step }) {
                   {step.number}
                 </span>
                 <span
-                  className={`text-sm uppercase tracking-wide hidden sm:inline ${
+                  className={`text-xs uppercase tracking-wide ${
                     isActive
                       ? 'text-charcoal-700'
                       : isCompleted
@@ -83,7 +83,7 @@ function StepIndicator({ currentStep }: { currentStep: Step }) {
               </div>
               {index < steps.length - 1 && (
                 <div
-                  className={`w-8 sm:w-16 lg:w-24 h-px mx-4 sm:mx-6 ${
+                  className={`w-8 sm:w-12 lg:w-16 h-px ml-4 sm:ml-8 ${
                     isCompleted ? 'bg-sage-400' : 'bg-charcoal-200'
                   }`}
                 />
@@ -256,8 +256,28 @@ export default function UploadPage() {
             )}
           </div>
 
+          {/* Free Care Refund Callout */}
+          <div className="mt-12 border-l-2 border-sage-500 bg-sage-50/50 p-6">
+            <div className="flex items-start gap-4">
+              <div className="w-10 h-10 border border-sage-300 flex items-center justify-center flex-shrink-0">
+                <svg className="w-5 h-5 text-sage-600" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4zm2 6a2 2 0 012-2h8a2 2 0 012 2v4a2 2 0 01-2 2H8a2 2 0 01-2-2v-4zm6 4a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
+                </svg>
+              </div>
+              <div>
+                <h3 className="font-display text-lg text-charcoal-800 mb-1">
+                  Qualify for free care? <span className="italic text-sage-600">Get your $79 back.</span>
+                </h3>
+                <p className="text-sm text-charcoal-600 leading-relaxed">
+                  If our analysis shows you qualify for 100% charity care (free treatment) based on your income,
+                  we'll refund your full $79. You shouldn't pay us when your entire bill could be eliminated.
+                </p>
+              </div>
+            </div>
+          </div>
+
           {/* Trust Badges - editorial style */}
-          <div className="mt-16 pt-8 border-t border-charcoal-100">
+          <div className="mt-8 pt-8 border-t border-charcoal-100">
             <div className="grid grid-cols-3 gap-px bg-charcoal-100">
               <div className="bg-cream-50 p-6 text-center">
                 <svg className="w-5 h-5 text-sage-500 mx-auto mb-2" fill="currentColor" viewBox="0 0 20 20">
